@@ -6,3 +6,40 @@ You will need to create a JSON file specific to the hardware target. You can com
 
 The path to this JSON file can be configured in the [oopsy] patcher using either the "browse" button, by sending the "target <path>" message to it, or including it in the [oopsy] patcher arguments. 
 
+## JSON configuration file 
+
+**WARNING THIS IS ALL SUBJECT TO CHANGE!**
+
+Minimal starting point:
+
+```
+{
+	"defines": {
+		"OOPSY_TARGET_SEED": 1
+	},
+	"labels": {
+		"params": {},
+		"outs": {},
+		"datas": {}
+	},
+	"inputs": {},
+	"outputs": {},
+	"datahandlers": {},
+	"inserts": [],
+	"max_apps": 1
+}
+```
+
+**defines**: Any C preprocessor #define values.  For example, add `"OOPSY_TARGET_HAS_MIDI_INPUT": 1` to ensure MIDI input handling code is included in the binary; `"OOPSY_IO_COUNT": 4` if the device has 4x4 audio rather than the default 2x2 audio IO.
+
+**labels**: These are the "magic" names that [param]s etc. will recognize, and should map to a string that exists as a key in the "inputs", "outputs" etc. sections of the JSON. More than one label can map to the same key. 
+
+**inputs**: These define how code is generated for control-rate inputs (knobs, cvs, gates, switches, etc.). Any feature marked `"automap": true` will be mapped to any otherwise unmapped [param] in the gen~ patch. The `"code"` section is a C/C++ statement to derive the control value from the Seed hardware. 
+
+**outputs**: These define how code is generated for non-audio [out] objects. The `"code"` section is a C/C++ statement to set the value on the Seed hardware; use `$<name>` to insert the gen~ variable value into the expression. The `"where"` key can define where this code should be inserted; use "audio" to place in the audio callback (e.g. gates, some LEDs) or "main" to place this in the main while loop (most other outputs). 
+
+**datahandlers**: These define how custom [data] objects can be used to map to hardware features. This is pretty experimental at the moment and is likely to change. 
+
+**inserts**: A way to insert arbitrary "code" into different sections of the template (according to the "where" tag). "where" can be "header", "init", "main", "display", "audio". 
+
+**max_apps**: Assumes 1 if not defined. If greater than 1 this will enable multi-app binaries, but limits how many can be included.  
