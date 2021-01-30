@@ -43,3 +43,69 @@ Minimal starting point:
 **inserts**: A way to insert arbitrary "code" into different sections of the template (according to the "where" tag). "where" can be "header", "init", "main", "display", "audio". 
 
 **max_apps**: Assumes 1 if not defined. If greater than 1 this will enable multi-app binaries, but limits how many can be included.  
+
+Here is an example custom seed JSON config that has been used by a forum poster (note careful escaping of quotes):
+
+```
+{
+  "defines": {
+    "OOPSY_TARGET_SEED": 1
+  },
+  "labels": {
+    "params": {
+      "knob1": "kn1",
+      "knob2": "kn2",
+      "knob3": "kn3"
+    },
+    "outs": {},
+    "datas": {}
+  },
+  "inputs": {
+    "kn1": {
+      "automap": true,
+      "code": "hardware.seed.adc.GetFloat(0);"
+    },
+    "kn2": {
+      "automap": true,
+      "code": "hardware.seed.adc.GetFloat(1);"
+    },
+    "kn3": {
+      "automap": true,
+      "code": "hardware.seed.adc.GetFloat(2);"
+    }
+  },
+  "outputs": {},
+  "datahandlers": {},
+  "inserts": [
+    {
+      "where": "init",
+      "code": "AdcChannelConfig cfg[3];"
+    },
+    {
+      "where": "init",
+      "code": "cfg[0].InitSingle(oopsy::daisy.hardware.seed.GetPin(21));"
+    },
+    {
+      "where": "init",
+      "code": "cfg[1].InitSingle(oopsy::daisy.hardware.seed.GetPin(22));"
+    },
+    {
+      "where": "init",
+      "code": "cfg[2].InitSingle(oopsy::daisy.hardware.seed.GetPin(23));"
+    },
+    {
+      "where": "init",
+      "code": "oopsy::daisy.hardware.seed.adc.Init(cfg, 3);"
+    },
+    {
+      "where": "header",
+      "code": "#include \"daisy_seed.h\""
+    },
+    {
+      "where": "header",
+      "code": "using namespace daisy;"
+    }
+  ],
+  "max_apps": 1
+}
+```
