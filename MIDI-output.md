@@ -1,3 +1,17 @@
+## MIDI control output (per channel)
+
+- `[history midi_ccN_out]`: set the continuous controller `N`. The input range is **0..1**, which is mapped to the full 0..127 range of a MIDI continuous controller. 
+- `[history midi_press_out]`: set the channel pressure. The input range is **0..1**. 
+- `[history midi_bend_out]`: set the channel pitch bend. The input range is **-1..1**, which is mapped to the full range of a MIDI pitch bend. 
+- `[history midi_program_out]`: send a program change the continuous controller `N`. The input range is **0..127**.
+
+All of the above objects default to using channel 1. To use a different channel, append a `_chN` prefix. For example, `[history midi_cc1_ch3_out]` will send CC 1 on MIDI channel 3. 
+
+## MIDI drum-like triggering
+
+- `[history midi_vel36_out]`: set the velocity of MIDI note 36. The input range is **0..1**. A value of 0 means note off. By default this sends on channel 1. Use `[history midi_vel36_ch2_out]` to send on MIDI channel 2, etc. 
+- `[history midi_drum36_out]`: set the velocity of MIDI note 36. The input range is **0..1**. A value of 0 means note off. By default this sends on channel 10.
+
 ## MIDI note output
 
 Note output requires multiple objects, at minimum for a pitch and velocity. In Oopsy this is handled polyphonically by use of `midi_noteN` prefixes, where N is an integer voice number. `[history midi_note1_pitch_out]` and `[history midi_note1_vel_out]` are the absolute minimum for a monophonic app.  A duophonic app would also need `[history midi_note2_pitch_out]` and `[history midi_note2_vel_out]`. 
