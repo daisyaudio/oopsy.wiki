@@ -2,7 +2,9 @@
 
 These inputs handle messages on any channel. To focus on a specific channel, add a `_chN` suffix. For example, `[param midi_cc1_ch3]` will send any changes to the value of continuous controller 1 received on channel 3. 
 
-- `[param midi_bend]`: sends any changes to the value of pitch bend. These values are in the range **-1..1**. 
+- `[param midi_program]`: sends any program change events. These values are in the range **0..127**.
+- `[param midi_bend]`: sends any changes to the value of pitch bend. These values are in the range **-1..1**.  
+- `[param midi_press]`: sends any changes to the channel pressure (non-polyphonic aftertouch). These values are in the range **0..1**. 
 - `[param midi_ccN]`: sends any changes to the value of continuous controller **N**. These values are in the range **0..1**. 
 - `[param midi_velN]`: sends any changes of velocity for the MIDI note **N**. These values are in the range **0..1**. 
 - `[param midi_drumN]`: sends any changes of velocity for the MIDI note **N** on channel 10 (i.e. drum velocities). These values are in the range **0..1**. 
