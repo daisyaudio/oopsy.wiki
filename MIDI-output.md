@@ -2,7 +2,9 @@
 
 Note output requires multiple objects, at minimum for a pitch and velocity. In Oopsy this is handled polyphonically by use of `midi_noteN` prefixes. `[history midi_note1_pitch_out]` and `[history midi_note1_vel_out]` are the minimum for a monophonic app. 
 
+`[history midi_note*N*_pitch_out]`: set the pitch of voice *N* (counting from 1, 2, 3...) using a MIDI pitch value 0, 1, 2...
 
+`[history midi_note*N*_vel_out]`: set the velocity (loudness) of voice *N* (counting from 1, 2, 3...) from 0 to 1. A velocity of 0 means note off, any other value greater than zero means note on. 
 
 ## MIDI Thru
 
