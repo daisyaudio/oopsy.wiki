@@ -7,6 +7,8 @@
 
 All of the above objects default to using channel 1. To use a different channel, append a `_chN` prefix. For example, `[history midi_cc1_ch3_out]` will send CC 1 on MIDI channel 3. 
 
+CC, pressure, and bend will transmit at a throttled rate to keep within MIDI baud spec. Program changes will transmit whenever the value changes. 
+
 ## MIDI note output
 
 Note output requires multiple objects, at minimum for a pitch and velocity. In Oopsy this is handled polyphonically by use of `midi_noteN` prefixes, where N is an integer voice number. `[history midi_note1_pitch_out]` and `[history midi_note1_vel_out]` are the absolute minimum for a monophonic app.  A duophonic app would also need `[history midi_note2_pitch_out]` and `[history midi_note2_vel_out]`. 
@@ -15,6 +17,8 @@ Note output requires multiple objects, at minimum for a pitch and velocity. In O
 - `[history midi_noteN_vel_out]`: set the velocity (loudness) of voice `N` from **0..1**. A velocity of 0 means note off, any other value greater than zero means note on. 
 - `[history midi_noteN_chan_out]`: set the channel of voice `N`, from **1..16**. If this object is not created, voices default to channel 1. 
 - `[history midi_noteN_press_out]`: set the polyphonic pressure (AKA aftertouch) of voice `N` from **0..1**. 
+
+Note events will transmit whenever pitch, velocity and/or channel changes. Poly pressure of active notes will transmit at a throttled rate to keep within MIDI baud spec. 
 
 ## MIDI drum-like triggering
 
