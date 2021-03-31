@@ -16,10 +16,10 @@ All of the above objects default to using channel 1. To use a different channel,
 
 Note output requires multiple objects, at minimum for a pitch and velocity. In Oopsy this is handled polyphonically by use of `midi_noteN` prefixes, where N is an integer voice number. `[history midi_note1_pitch_out]` and `[history midi_note1_vel_out]` are the absolute minimum for a monophonic app.  A duophonic app would also need `[history midi_note2_pitch_out]` and `[history midi_note2_vel_out]`. 
 
-- `[history midi_noteN_pitch_out]`: set the pitch of voice `N` using a MIDI pitch value 0, 1, 2 etc. If the pitch changes while the note was playing, a note-off message is sent first. 
-- `[history midi_noteN_vel_out]`: set the velocity (loudness) of voice `N` from 0 to 1. A velocity of 0 means note off, any other value greater than zero means note on. 
-- `[history midi_noteN_chan_out]`: set the channel of voice `N`. If this object is not created, voices default to channel 1. 
-- `[history midi_noteN_press_out]`: set the polyphonic pressure (AKA aftertouch) of voice `N`. Pressure is set as a number between 0 and 1. 
+- `[history midi_noteN_pitch_out]`: set the pitch of voice `N` using a MIDI pitch value **0..127** If the pitch changes while the note was playing, a note-off message is sent first. 
+- `[history midi_noteN_vel_out]`: set the velocity (loudness) of voice `N` from **0..1**. A velocity of 0 means note off, any other value greater than zero means note on. 
+- `[history midi_noteN_chan_out]`: set the channel of voice `N`, from **1..16**. If this object is not created, voices default to channel 1. 
+- `[history midi_noteN_press_out]`: set the polyphonic pressure (AKA aftertouch) of voice `N` from **0..1**. 
 
 ## MIDI clock and other globals
 
