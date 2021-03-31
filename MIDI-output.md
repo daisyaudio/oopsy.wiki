@@ -21,6 +21,17 @@ Note output requires multiple objects, at minimum for a pitch and velocity. In O
 - `[history midi_noteN_chan_out]`: set the channel of voice `N`. If this object is not created, voices default to channel 1. 
 - `[history midi_noteN_press_out]`: set the polyphonic pressure (AKA aftertouch) of voice `N`. Pressure is set as a number between 0 and 1. 
 
+## MIDI clock and other globals
+
+All the messages below expect gate inputs which should be 0 or 1, and the rising-edge transition from 0 to 1 is what sends the message. 
+
+- `[history midi_clock_out]` is for sending 24ppqn midi clock gates. Consider driving this with a `[phasor]=>[> 0.5]` for example. 
+- `[history midi_stop_out]`, `[history midi_continue_out]` and `[history midi_start_out]` is for MIDI transport control (`start` means rewind & play, whereas `continue` is meant to continue playing from the last position stopped).
+- `[history midi_sense_out]` is for active sensing, if you ever need it. It stops some MIDI hardware from going to sleep.
+- `[history midi_reset_out]` sends a MIDI reset message, if you ever need it.
+
+> Be careful that you are sending a gate and not a single-sample impulse (which might be missed); you can use `[oopsy.gate.min]` to ensure that a short impulse is extended to a gate that won't be missed. 
+
 ## MIDI Thru
 
 If you want any MIDI received on the hardware input to be forwarded ot the hardware output, create an `[in N midithru]` object. (This object will also give you the raw MIDI input scaled by 1/256, just like `[in N midi]`). Here, `N` means any integer that is not being used for audio input, e.g. 5 on a Daisy Patch, or 3 on most other targets. 
