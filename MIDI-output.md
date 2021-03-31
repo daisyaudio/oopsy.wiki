@@ -7,11 +7,6 @@
 
 All of the above objects default to using channel 1. To use a different channel, append a `_chN` prefix. For example, `[history midi_cc1_ch3_out]` will send CC 1 on MIDI channel 3. 
 
-## MIDI drum-like triggering
-
-- `[history midi_vel36_out]`: set the velocity of MIDI note 36. The input range is **0..1**. A value of 0 means note off. By default this sends on channel 1. Use `[history midi_vel36_ch2_out]` to send on MIDI channel 2, etc. 
-- `[history midi_drum36_out]`: set the velocity of MIDI note 36. The input range is **0..1**. A value of 0 means note off. By default this sends on channel 10.
-
 ## MIDI note output
 
 Note output requires multiple objects, at minimum for a pitch and velocity. In Oopsy this is handled polyphonically by use of `midi_noteN` prefixes, where N is an integer voice number. `[history midi_note1_pitch_out]` and `[history midi_note1_vel_out]` are the absolute minimum for a monophonic app.  A duophonic app would also need `[history midi_note2_pitch_out]` and `[history midi_note2_vel_out]`. 
@@ -20,6 +15,13 @@ Note output requires multiple objects, at minimum for a pitch and velocity. In O
 - `[history midi_noteN_vel_out]`: set the velocity (loudness) of voice `N` from **0..1**. A velocity of 0 means note off, any other value greater than zero means note on. 
 - `[history midi_noteN_chan_out]`: set the channel of voice `N`, from **1..16**. If this object is not created, voices default to channel 1. 
 - `[history midi_noteN_press_out]`: set the polyphonic pressure (AKA aftertouch) of voice `N` from **0..1**. 
+
+## MIDI drum-like triggering
+
+For drum-like triggering where there is a fixed set of pitches, there are simpler single-object interfaces to set velocity only:
+
+- `[history midi_vel36_out]`: set the velocity of MIDI note 36. The input range is **0..1**. A value of 0 means note off. By default this sends on channel 1. Use `[history midi_vel36_ch2_out]` to send on MIDI channel 2, etc. 
+- `[history midi_drum36_out]`: set the velocity of MIDI note 36. The input range is **0..1**. A value of 0 means note off. By default this sends on channel 10.
 
 ## MIDI clock and other globals
 
