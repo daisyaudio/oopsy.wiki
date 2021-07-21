@@ -40,7 +40,13 @@ Minimal starting point:
 
 **datahandlers**: These define how custom [data] objects can be used to map to hardware features. This is pretty experimental at the moment and is likely to change. 
 
-**inserts**: A way to insert arbitrary "code" into different sections of the template (according to the "where" tag). "where" can be "header", "init", "main", "display", "audio". 
+**inserts**: A way to insert arbitrary "code" into different sections of the template (according to the "where" tag). "where" can be 
+- "header", (e.g. #include files)
+- "init", (for any code that needs to run at startup)
+- "main", (for any code that runs continuously in the main loop)
+- "display", (like "main", but only runs every 10ms)
+- "audio", (in audio interrupt, before audio processing)
+- "post_audio" (in audio interrupt, after audio processing)
 
 **max_apps**: Assumes 1 if not defined. If greater than 1 this will enable multi-app binaries, but limits how many can be included.  
 
