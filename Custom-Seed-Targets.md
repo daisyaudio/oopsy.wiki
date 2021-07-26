@@ -1,14 +1,209 @@
-**Work in progress alpha-level support at this stage**
-
 For a custom seed-based target (i.e. not Patch/Field/Petal/Pod/Versio etc.):
 
-You will need to create a JSON file specific to the hardware target. You can compare to `/source/daisy.patch.json` etc. for examples. 
+You will need to create a JSON file specific to the hardware target. It could be a good idea to store this JSON file in the same folder as your patcher.
 
 The path to this JSON file can be configured in the [oopsy] patcher using either the "browse" button, by sending the "target <path>" message to it, or including it in the [oopsy] patcher arguments. 
 
-## JSON configuration file 
+## JSON configuration files
 
-**WARNING THIS IS ALL SUBJECT TO CHANGE!**
+Here are some examples:
+
+### Minimal example
+
+A minimal breadboard-ready configuration, with buttons attached to pins 18 & 28, knobs attached to pins 21 & 25:
+
+```
+{
+	"components": {
+		"sw1": {
+			"component": "Switch",
+			"pin": 18,
+			"automap": true
+		},
+		"knob1": {
+			"component": "AnalogControl",
+			"pin": 21,
+			"automap": true
+		},
+		"knob2": {
+			"component": "AnalogControl",
+			"pin": 25,
+			"automap": true
+		},
+		"sw2": {
+			"component": "Switch",
+			"pin": 28,
+			"automap": true
+		}
+	}
+}
+```
+
+### Daisy Pod 
+
+This is fully equivalent to the default Daisy Pod target:
+
+```
+{
+	"name":"pod",
+	"defines": {
+		"OOPSY_TARGET_HAS_MIDI_INPUT": 1
+	},
+	"components": {
+		"sw1": {
+			"component": "Switch",
+			"pin": 27
+		},
+		"sw2": {
+			"component": "Switch",
+			"pin": 28
+		},
+		"knob1": {
+			"component": "AnalogControl",
+			"pin": 21
+		},
+		"knob2": {
+			"component": "AnalogControl",
+			"pin": 15
+		},
+		"encoder": {
+			"component": "Encoder",
+			"pin": {"a":26, "b":25, "click":13 }
+		},
+		"led1": {
+			"component": "RgbLed",
+			"pin": {"r":20, "g":19, "b":18 }
+		},
+		"led2": {
+			"component": "RgbLed",
+			"pin": {"r":17, "g":24, "b":23 }
+		}
+	},
+	"aliases": {
+		"switch": "sw1",
+		"button": "sw1",
+		"switch1": "sw1",
+		"button1": "sw1",
+		"switch2": "sw2",
+		"button2": "sw2",
+		"enp": "encoder_press",
+		"switch3": "encoder_press",
+		"press": "encoder_press",
+		"knob": "knob1",
+		"ctrl": "knob1",
+		"ctrl1": "knob1",
+		"ctrl2": "knob2",
+		"led": "led1"
+	}
+}
+```
+
+### Noise Engineering Versio
+
+This is fully equivalent to the default Versio target:
+
+```
+{
+	"name":"pod",
+	"defines": {
+		"OOPSY_TARGET_HAS_MIDI_INPUT": 1
+	},
+	"components": {
+		"sw1": {
+			"component": "Switch",
+			"pin": 27
+		},
+		"sw2": {
+			"component": "Switch",
+			"pin": 28
+		},
+		"knob1": {
+			"component": "AnalogControl",
+			"pin": 21
+		},
+		"knob2": {
+			"component": "AnalogControl",
+			"pin": 15
+		},
+		"encoder": {
+			"component": "Encoder",
+			"pin": {"a":26, "b":25, "click":13 }
+		},
+		"led1": {
+			"component": "RgbLed",
+			"pin": {"r":20, "g":19, "b":18 }
+		},
+		"led2": {
+			"component": "RgbLed",
+			"pin": {"r":17, "g":24, "b":23 }
+		}
+	},
+	"aliases": {
+		"switch": "sw1",
+		"button": "sw1",
+		"switch1": "sw1",
+		"button1": "sw1",
+		"switch2": "sw2",
+		"button2": "sw2",
+		"enp": "encoder_press",
+		"switch3": "encoder_press",
+		"press": "encoder_press",
+		"knob": "knob1",
+		"ctrl": "knob1",
+		"ctrl1": "knob1",
+		"ctrl2": "knob2",
+		"led": "led1"
+	}
+}
+```
+
+## Options
+
+**components** (required): A set of named component mappings. Currently available components are: 
+
+- "AnalogControl" (for CV inputs, knobs, sliders, etc.)
+  - requires: `"pin": <number>`
+  - provides inputs: `<name>`, `<name>_trig`
+- "GateIn" 
+  - requires: `"pin": <number>`
+  - provides inputs: `<name>`, `<name>_trig`
+- "Switch" 
+  - requires: `"pin": <number>`, 
+  - provides inputs: `<name>`, `<name>_rise`, `<name>_fall`, `<name>_seconds`
+- "Switch3" 
+  - requires: `"pin": { "a":<number>, "b":<number> }`
+  - provides inputs: `<name>`
+- "Encoder" 
+  - requires: `"pin": { "a":<number>, "b":<number>, "click":<number> }`
+  - provides inputs: `<name>`, `<name>_press`, `<name>_rise`, `<name>_fall`, `<name>_seconds`
+- "Led"
+  - requires: `"pin": <number>`, 
+  - provides outputs: `<name>`
+- "RgbLed"
+  - requires: `"pin": { "r":<number>, "g":<number>, "b":<number> }`, 
+  - provides outputs: `<name>`, `<name>_red`, `<name>_green`, `<name>_blue`, `<name>_white`
+- "GateOut"
+  - requires: `"pin": <number>`, 
+  - provides outputs: `<name>`
+- "CVOuts" (a general purpose two-channel DAC)
+  - no pins required, 
+  - provides outputs: `<name>1`, `<name>2` 
+
+More types will be added in the future. 
+
+**name** (optional): An optional name for the target. (Defaults to "custom")
+
+**defines** (optional): Any C preprocessor #define values.  For example, add `"OOPSY_TARGET_HAS_MIDI_INPUT": 1` to ensure MIDI input handling code is included in the binary.
+
+**aliases** (optional): To provide multiple alternate names that can map to the same component
+
+***
+
+*DEPRECATED INFORMATION BELOW*
+
+(Currently the JSON format below *will* continue to work, but once the format above achieves generality, this will be removed.
+
+## JSON configuration file 
 
 Minimal starting point:
 
