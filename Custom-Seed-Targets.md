@@ -17,23 +17,19 @@ A minimal breadboard-ready configuration, with buttons attached to pins 18 & 28,
 	"components": {
 		"sw1": {
 			"component": "Switch",
-			"pin": 18,
-			"automap": true
+			"pin": 18
 		},
 		"knob1": {
 			"component": "AnalogControl",
-			"pin": 21,
-			"automap": true
+			"pin": 21
 		},
 		"knob2": {
 			"component": "AnalogControl",
-			"pin": 25,
-			"automap": true
+			"pin": 25
 		},
 		"sw2": {
 			"component": "Switch",
-			"pin": 28,
-			"automap": true
+			"pin": 28
 		}
 	}
 }
