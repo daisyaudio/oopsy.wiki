@@ -100,10 +100,8 @@ This is fully equivalent to the default Versio target:
 
 ```
 {
-	"name":"pod",
-	"defines": {
-		"OOPSY_TARGET_HAS_MIDI_INPUT": 1
-	},
+	"name":"versio",
+	"defines": {},
 	"components": {
 		"sw1": {
 			"component": "Switch",
