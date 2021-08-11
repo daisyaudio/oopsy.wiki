@@ -195,11 +195,11 @@ More types will be added in the future.
 
 *DEPRECATED INFORMATION BELOW*
 
-(Currently the JSON format below *will* continue to work, but once the format above achieves generality, this will be removed.
+This JSON structure is no longer supported since v0.4.0 
 
-## JSON configuration file 
+~~## JSON configuration file~~
 
-Minimal starting point:
+~~Minimal starting point:~~
 
 ```
 {
