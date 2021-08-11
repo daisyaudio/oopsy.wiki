@@ -229,7 +229,7 @@ More types will be added in the future.
 
 ~~**datahandlers**: These define how custom [data] objects can be used to map to hardware features. This is pretty experimental at the moment and is likely to change.~~
 
-~~**inserts**: A way to insert arbitrary "code" into different sections of the template (according to the "where" tag). "where" can be ~~
+~~**inserts**: A way to insert arbitrary "code" into different sections of the template (according to the "where" tag). "where" can be~~
 - ~~"header", (e.g. #include files)~~
 - ~~"init", (for any code that needs to run at startup)~~
 - ~~"main", (for any code that runs continuously in the main loop)~~
